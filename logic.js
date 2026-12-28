@@ -9,7 +9,7 @@ function score(item) {
   if (left < 0) reasons.push(['Overdue by ' + -left + ' day(s)', 25]);
   else if (left === 0) reasons.push(['Due today', 20]);
   else if (left <= 2) reasons.push(['Due in ' + left + ' day(s)', 10]);
-  if (item.customer) reasons.push(['Affects a customer', 15]);
+  if (item.customer) reasons.push(['Affects a customer', 20]);
   if (item.blocked) reasons.push(['Blocked ' + item.blocked.days + ' day(s)', 10 + 5 * Math.min(item.blocked.days, 4)]);
   return { total: reasons.reduce((s, r) => s + r[1], 0), reasons };
 }
