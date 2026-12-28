@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorkRadar</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div><h1>◎ WorkRadar</h1><p>Monday, 28 December 2026 · Demo data</p></div>
+<details id="settings"><summary>AI settings</summary><div class="pop"><label for="key">Gemini API key</label>
+<input id="key" type="password" autocomplete="off" placeholder="Paste key"><small>Kept only in this open tab. Task data is sent to Google when you use AI.</small></div></details></header>
+<main>
+<nav id="team" aria-label="Filter by person"></nav>
+<section class="kpis">
+  <a href="#s-att" class="kpi red"><b id="k-att"></b>Need your action</a>
+  <a href="#s-blk" class="kpi amber"><b id="k-blk"></b>Blocked</a>
+  <a href="#s-top" class="kpi blue"><b id="k-top"></b>Top work today</a>
+  <a href="#s-upd" class="kpi green"><b id="k-upd"></b>Updates today</a>
+</section>
+<section class="panel brief">
+  <div class="row"><h2>Daily brief</h2><button class="btn" id="ai-btn">✨ Generate AI brief</button></div>
+  <small id="brief-label"></small><p id="brief" aria-live="polite"></p>
+  <form id="ask-form"><input id="q" aria-label="Ask about your team" placeholder="Ask: Who is blocked and why?"><button class="btn" id="ask-btn">Ask</button></form>
+</section>
+<div class="grid">
+  <section class="panel" id="s-att"><h2>🔴 Needs your attention</h2><div id="attention"></div></section>
+  <section class="panel" id="s-blk"><h2>⛔ Who is blocked</h2><div id="blocked"></div></section>
+  <section class="panel" id="s-top"><h2>⭐ Top work today</h2><div id="top"></div></section>
+  <section class="panel" id="s-upd"><h2>🕒 What happened today</h2><ol id="timeline"></ol></section>
+</div>
+<footer><span id="hidden-note"></span> <button class="link" id="reset">Reset demo</button></footer>
+</main>
+<dialog id="drawer" aria-label="Work item details"><button class="link" id="close">Close ✕</button><div id="d-body"></div></dialog>
+<script src="data.js"></script><script src="logic.js"></script><script src="ai.js"></script><script src="app.js"></script>
+</body></html>
